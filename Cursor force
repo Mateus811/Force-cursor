@@ -1,0 +1,14 @@
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local player = Players.LocalPlayer
+local mouse = player:GetMouse()
+
+local normalCursor = "" -- cursor padrão
+local clickCursor = "rbxasset://SystemCursors/PointingHand"
+
+RunService.RenderStepped:Connect(function()
+	if mouse.Icon ~= normalCursor and mouse.Icon ~= clickCursor then
+		mouse.Icon = normalCursor
+	end
+end)
