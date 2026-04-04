@@ -1,5 +1,6 @@
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
+local UIS = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
 local mouse = player:GetMouse()
@@ -8,6 +9,12 @@ local normalCursor = "" -- cursor padrão
 local clickCursor = "rbxasset://SystemCursors/PointingHand"
 
 RunService.RenderStepped:Connect(function()
+	-- impede o cursor de ficar invisível
+	if UIS.MouseIconEnabled == false then
+		UIS.MouseIconEnabled = true
+	end
+	
+	-- mantém o cursor correto
 	if mouse.Icon ~= normalCursor and mouse.Icon ~= clickCursor then
 		mouse.Icon = normalCursor
 	end
